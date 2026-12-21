@@ -32,6 +32,22 @@
   governance proposal #1 → `PROPOSAL_STATUS_VOTING_PERIOD`.
 - PQ benchmarks measured 2026-12-21 (see `experimental/README.md`).
 
+## Hardening (2026-12-21, PR #5)
+
+- Regression tests: Bech32 prefixes (config + app codecs round-trip), gov
+  module authority round-trip across bank/staking/gov keepers.
+- Devnet genesis is uarta-only (`testtoken` removed); smoke step asserts no
+  foreign denoms in genesis or on-chain supply.
+- Wallet spec corrected: `chain_id`/`account_number` are SignDoc fields
+  (not AuthInfo); full synthetic SignDoc fixture added.
+- PQ "deterministic vectors" renamed to fixed-seed round-trip tests; no
+  external KAT, no conformance claims.
+- `--print-mnemonic` defaults to false; devnet-smoke uploads smoke-report.txt
+  as an artifact.
+- Manual `devnet-smoke.yml` run on main: SUCCESS �
+  https://github.com/artablok/arta-quantum/actions/runs/50890924661
+  (uarta-only check PASS, transfer/delegation/governance PASS).
+
 ## Merge log
 
 | PR | Content | Status |
@@ -39,6 +55,8 @@
 | [#1](https://github.com/artablok/arta-quantum/pull/1) | M1–M2: minimal chain + devnet + CI | merged (squash) |
 | [#2](https://github.com/artablok/arta-quantum/pull/2) | M3: PQ research, benchmarks | merged (squash) |
 | [#3](https://github.com/artablok/arta-quantum/pull/3) | M4: wallet integration spec + CI path filters | merged (squash) |
+| [#5](https://github.com/artablok/arta-quantum/pull/5) | Review hardening: prefix/authority tests, uarta-only genesis, SignDoc fixture | merged (squash) |
+| [#6](https://github.com/artablok/arta-quantum/pull/6) | Fix executable bit on devnet scripts (CI runner) | merged (squash) |
 
 ## Next owner-gated decisions
 
