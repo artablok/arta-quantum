@@ -1,0 +1,33 @@
+name: pq-benchmarks
+
+# Manual only: PQ benchmarks stay out of per-push CI per CI policy.
+# Runs the isolated experimental/ post-quantum research benchmarks.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pq-benchmarks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pq-bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: run PQ benchmarks (short)
+        run: go test -count=1 -bench=. -benchtime=100x -run=^$ ./experimental/... | tee pq-bench.txt
+      - name: upload results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pq-benchmarks
+          path: pq-bench.txt
+          retention-days: 14
