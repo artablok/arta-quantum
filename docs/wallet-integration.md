@@ -67,9 +67,12 @@ decimals from chain metadata, never hard-code them.
 4. **Fee estimation.** `POST /cosmos/tx/v1beta1/simulate` with the unsigned tx,
    or `artad tx … --gas auto` logic client-side. Apply a safety multiplier
    (≥1.3) — matching the node CLI default.
-5. **Sign.** `SIGN_MODE_DIRECT` over protobuf `TxBody`/`AuthInfo`; chain ID and
-   account number bound in `AuthInfo`. **Never sign without the user seeing
-   chain ID, fee, and the decoded message list.**
+5. **Sign.** `SIGN_MODE_DIRECT`: the wallet marshals a `cosmos.tx.v1beta1.SignDoc`
+   whose fields are `body_bytes`, `auth_info_bytes`, **`chain_id`** and
+   **`account_number`** — chain ID and account number live on the SignDoc,
+   *not* in `AuthInfo`. (The account `sequence` is in
+   `AuthInfo.signer_infos`.) **Never sign without the user seeing chain ID,
+   fee, and the decoded message list.**
 6. **Broadcast.** `POST /cosmos/tx/v1beta1/txs` (REST) or CometBFT RPC
    `broadcast_tx_sync`; then poll `GET /cosmos/tx/v1beta1/txs/{hash}` until
    included.
@@ -118,7 +121,31 @@ unit tests, not real funds.
 - Transfer (1,000,000 uarta) included at height 14, fee 5,000 uarta, gas 87,548.
 - Delegation (50,000,000 uarta) → shares `150000000.000000000000000000`.
 - Governance: proposal #1 with deposit 10,000,000 uarta → `PROPOSAL_STATUS_VOTING_PERIOD`.
-- PQ research vectors (sizes, interop) for future key types: `experimental/pq/vectors_test.go`.
+- PQ fixed-seed round-trip tests and FIPS 204 size checks for future key
+  types: `experimental/pq/roundtrip_test.go` (not external KAT vectors;
+  conformance is not claimed).
+
+### 5.1 Full SIGN_MODE_DIRECT SignDoc fixture
+
+Exact SignDoc for a synthetic 1,000,000 uarta transfer (fee 5,000 uarta,
+gas 87,548, memo `arta wallet sign fixture`, account_number 7 on chain
+`arta-quantum-devnet-1`). `chain_id` and `account_number` are fields of the
+SignDoc; the sequence would sit in `AuthInfo.signer_infos`. Reproduce with
+`go test ./app -run TestSignDocFixture -v` (regenerates fresh synthetic keys;
+the structure below is stable).
+
+```json
+{
+  "account_number": "7",
+  "auth_info_bytes": "Ck4KRgofL2Nvc21vcy5jcnlwdG8uc2VjcDI1NmsxLlB1YktleRIjCiECD0v2KXyAW942wsWw6jUed3P0oEvrFnuaG0+vBuMTPzASBAoCCAESEwoNCgV1YXJ0YRIENTAwMBD8qwU=",
+  "body_bytes": "CpABChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEnAKK2FydGExY3F5bXdzcTR1enpjaDNmM24zamZjbWR1N2FxdWg5ajB0bWEybmMSL2FydGExdjllOGdjZmR2ZTVoc2FyNHdmamo2dW5yd2NrbnF2cHN4cWNxbGV0NmQ1GhAKBXVhcnRhEgcxMDAwMDAwEhhhcnRhIHdhbGxldCBzaWduIGZpeHR1cmU=",
+  "chain_id": "arta-quantum-devnet-1",
+  "sign_doc_note": "chain_id and account_number are SignDoc fields; sequence lives in AuthInfo.signer_infos",
+  "sign_mode": "SIGN_MODE_DIRECT",
+  "synthetic_from": "arta1cqymwsq4uzzch3f3n3jfcmdu7aquh9j0tma2nc",
+  "synthetic_warning": "generated with disposable synthetic keys; never use on any live network"
+}
+```
 
 Wallet unit tests MUST mark these as synthetic fixtures and never reuse them
 against any live network.

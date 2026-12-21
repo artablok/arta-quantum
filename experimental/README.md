@@ -11,7 +11,7 @@ Nothing in this directory changes default addresses, signing, consensus or genes
 
 ## Layout
 
-- `pq/vectors_test.go` — deterministic ML-DSA round-trip vectors and size checks (FIPS 204 layout).
+- `pq/roundtrip_test.go` — fixed-seed ML-DSA round-trip tests and size checks (FIPS 204 layout); not external KAT vectors, conformance not claimed.
 - `pq/bench_test.go` — keygen/sign/verify benchmarks: classical baselines (Ed25519, ECDSA-P256) vs ML-DSA-44/65/87.
 - `pq/mlkem_test.go` — ML-KEM key-establishment round-trip and why KEM never replaces transaction signatures.
 - `pq/interop_test.go` — cross-implementation interoperability checks (stdlib ⇄ circl).

@@ -220,7 +220,7 @@ Example:
 	cmd.Flags().String(flagRPCAddress, "tcp://0.0.0.0:26657", "the RPC address to listen on")
 	cmd.Flags().String(flagAPIAddress, "tcp://0.0.0.0:1317", "the address to listen on for REST API")
 	cmd.Flags().String(flagGRPCAddress, "0.0.0.0:9090", "the gRPC server address to listen on")
-	cmd.Flags().Bool(flagPrintMnemonic, true, "print mnemonic of first validator to stdout for manual testing")
+	cmd.Flags().Bool(flagPrintMnemonic, false, "print mnemonic of first validator to stdout for manual testing")
 	return cmd
 }
 
@@ -343,10 +343,9 @@ func initTestnetFiles(
 			return err
 		}
 
-		accTokens := sdk.TokensFromConsensusPower(1000, sdk.DefaultPowerReduction)
 		accStakingTokens := sdk.TokensFromConsensusPower(500, sdk.DefaultPowerReduction)
+		// uarta only: no placeholder denoms in genesis.
 		coins := sdk.Coins{
-			sdk.NewCoin("testtoken", accTokens),
 			sdk.NewCoin(args.bondTokenDenom, accStakingTokens),
 		}
 
