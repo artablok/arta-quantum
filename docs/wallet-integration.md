@@ -129,20 +129,22 @@ unit tests, not real funds.
 
 Exact SignDoc for a synthetic 1,000,000 uarta transfer (fee 5,000 uarta,
 gas 87,548, memo `arta wallet sign fixture`, account_number 7 on chain
-`arta-quantum-devnet-1`). `chain_id` and `account_number` are fields of the
-SignDoc; the sequence would sit in `AuthInfo.signer_infos`. Reproduce with
-`go test ./app -run TestSignDocFixture -v` (regenerates fresh synthetic keys;
-the structure below is stable).
+`arta-quantum-devnet-1`; receiver is the fixed 20-byte address
+`sdk.AccAddress(bytes.Repeat([]byte{0x42}, 20))`). `chain_id` and
+`account_number` are fields of the SignDoc; the sequence would sit in
+`AuthInfo.signer_infos`. Reproduce with `go test ./app -run
+TestSignDocFixture -v` (regenerates a fresh synthetic sender key each run;
+receiver, amounts and structure are stable).
 
 ```json
 {
   "account_number": "7",
-  "auth_info_bytes": "Ck4KRgofL2Nvc21vcy5jcnlwdG8uc2VjcDI1NmsxLlB1YktleRIjCiECD0v2KXyAW942wsWw6jUed3P0oEvrFnuaG0+vBuMTPzASBAoCCAESEwoNCgV1YXJ0YRIENTAwMBD8qwU=",
-  "body_bytes": "CpABChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEnAKK2FydGExY3F5bXdzcTR1enpjaDNmM24zamZjbWR1N2FxdWg5ajB0bWEybmMSL2FydGExdjllOGdjZmR2ZTVoc2FyNHdmamo2dW5yd2NrbnF2cHN4cWNxbGV0NmQ1GhAKBXVhcnRhEgcxMDAwMDAwEhhhcnRhIHdhbGxldCBzaWduIGZpeHR1cmU=",
+  "auth_info_bytes": "Ck4KRgofL2Nvc21vcy5jcnlwdG8uc2VjcDI1NmsxLlB1YktleRIjCiEC0ggO1+adfJB+RCPXMxL0cMVIzMwuMK3PtXz8cb1b8SsSBAoCCAESEwoNCgV1YXJ0YRIENTAwMBD8qwU=",
+  "body_bytes": "CowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKK2FydGExd2d5emZ3c3h6ankwbmF4bno1eDlleWE0YWZnMm1mYzRlZDMwZzcSK2FydGExZ2ZweXlzanpnZnB5eXNqemdmcHl5c2p6Z2ZweXlzanozbWV2d24aEAoFdWFydGESBzEwMDAwMDASGGFydGEgd2FsbGV0IHNpZ24gZml4dHVyZQ==",
   "chain_id": "arta-quantum-devnet-1",
   "sign_doc_note": "chain_id and account_number are SignDoc fields; sequence lives in AuthInfo.signer_infos",
   "sign_mode": "SIGN_MODE_DIRECT",
-  "synthetic_from": "arta1cqymwsq4uzzch3f3n3jfcmdu7aquh9j0tma2nc",
+  "synthetic_from": "arta1wgyzfwsxzjy0naxnz5x9eya4afg2mfc4ed30g7",
   "synthetic_warning": "generated with disposable synthetic keys; never use on any live network"
 }
 ```

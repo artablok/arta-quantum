@@ -44,7 +44,7 @@
   external KAT, no conformance claims.
 - `--print-mnemonic` defaults to false; devnet-smoke uploads smoke-report.txt
   as an artifact.
-- Manual `devnet-smoke.yml` run on main: SUCCESS —
+- Manual `devnet-smoke.yml` run on main: SUCCESS â€”
   https://github.com/artablok/arta-quantum/actions/runs/50890924661
   (uarta-only check PASS, transfer/delegation/governance PASS).
 

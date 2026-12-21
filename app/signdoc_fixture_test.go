@@ -1,6 +1,7 @@
 package app
 
 import (
+	"bytes"
 	"encoding/base64"
 	"encoding/json"
 	"testing"
@@ -30,7 +31,11 @@ import (
 func TestSignDocFixture(t *testing.T) {
 	priv := secp256k1.GenPrivKey()
 	from := sdk.AccAddress(priv.PubKey().Address().Bytes())
-	to := sdk.AccAddress([]byte("arta-fixture-rcv-00000")) // 20 bytes, synthetic
+	require.Len(t, from, 20)
+	require.NoError(t, sdk.VerifyAddressFormat(from))
+	to := sdk.AccAddress(bytes.Repeat([]byte{0x42}, 20)) // exact 20-byte synthetic receiver
+	require.Len(t, to, 20)
+	require.NoError(t, sdk.VerifyAddressFormat(to))
 
 	msg := banktypes.NewMsgSend(from, to, sdk.NewCoins(sdk.NewCoin(BaseDenom, sdkmath.NewInt(1_000_000))))
 	msgAny, err := codectypes.NewAnyWithValue(msg)
