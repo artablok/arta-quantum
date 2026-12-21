@@ -1,0 +1,28 @@
+# Binaries
+/artad
+/artad.exe
+/bin/
+/dist/
+
+# Go
+*.test
+*.out
+/coverage.txt
+
+# Devnet runtime data (never commit node data or keys)
+/devnet/.artifacts/
+/devnet/**/data/
+/devnet/**/*.log
+/devnet/**/config/*.json
+/devnet/**/*.json
+!devnet/README.md
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local env
+*.local
+.env
