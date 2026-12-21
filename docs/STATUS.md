@@ -8,8 +8,8 @@
 | M0 — Market requirements | done | `docs/MARKET_REQUIREMENTS.md` (sources checked 2026-12-21) |
 | M1 — Stack ADR + minimal chain | done | `docs/adr/ADR-001-chain-stack.md`; `artad` builds on SDK v0.55.2 + CometBFT v0.40.1 |
 | M2 — Reproducible devnet + CI | done | 3-validator synthetic devnet + smoke tests PASS locally; economical CI per `docs/CI_POLICY.md` |
-| M3 — PQ research (isolated) | in progress | `experimental/` vectors/benchmarks written; benchmark numbers being measured |
-| M4 — Wallet integration spec | pending | |
+| M3 — PQ research (isolated) | done | vectors, interop, measured benchmarks (PR #2) | `experimental/` vectors/benchmarks written; benchmark numbers being measured |
+| M4 — Wallet integration spec | in progress | test-only spec: wallet-integration.md | |
 
 ## What exists today
 
