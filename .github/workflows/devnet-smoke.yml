@@ -30,6 +30,13 @@ jobs:
         run: make devnet-up
       - name: smoke tests
         run: make devnet-smoke
+      - name: upload smoke report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: devnet-smoke-report
+          path: devnet/.artifacts/smoke-report.txt
+          retention-days: 14
       - name: teardown
         if: always()
         run: make devnet-down

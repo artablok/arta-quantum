@@ -20,7 +20,8 @@ func seedBytes(t *testing.T, s string) []byte {
 	return b
 }
 
-// Deterministic test vectors: fixed seeds, fixed message. Sizes follow
+// Fixed-seed round-trip tests (NOT external KAT vectors; conformance is
+// not claimed): fixed seeds, fixed message. Sizes follow
 // FIPS 204 (ML-DSA-65: 1952-byte public key, 3309-byte signature).
 func TestMLDSARoundTripAndSizes(t *testing.T) {
 	message := []byte("arta quantum pq research vector v1")
