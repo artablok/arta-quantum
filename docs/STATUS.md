@@ -58,6 +58,17 @@
 | [#5](https://github.com/artablok/arta-quantum/pull/5) | Review hardening: prefix/authority tests, uarta-only genesis, SignDoc fixture | merged (squash) |
 | [#6](https://github.com/artablok/arta-quantum/pull/6) | Fix executable bit on devnet scripts (CI runner) | merged (squash) |
 
+## Testnet preparation (2026-12-22)
+
+Owner decisions applied: decimals = 6; public testnet with clean genesis
+(`arta-quantum-testnet-1`); faucet planned; VPS deploy later (scripts only);
+new landing domain `artaquantum.*` (placeholder in code).
+
+- PR #9: `testnet/` genesis config + build/validate scripts. Genesis is
+  uarta-only (incl. `expedited_min_deposit`, `key_rotation_fee`), no user
+  balances, decimals 6; CI validates build on every PR. Devnet untouched.
+  Verified: build + check PASS locally and in CI.
+
 ## Next owner-gated decisions
 
 1. Final decimals/supply/economics (currently `uarta` test values only).
