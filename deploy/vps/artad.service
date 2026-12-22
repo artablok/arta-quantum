@@ -1,0 +1,21 @@
+[Unit]
+Description=Arta Quantum node (artad)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=artad
+Group=artad
+EnvironmentFile=/etc/artad/node.env
+ExecStart=/home/artad/go/bin/artad start --home ${ARTAD_HOME}
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+# Hardening (state lives under /home/artad/.artad — do not set ProtectHome)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
