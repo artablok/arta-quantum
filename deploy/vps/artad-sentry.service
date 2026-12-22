@@ -1,0 +1,22 @@
+[Unit]
+Description=Arta Quantum sentry node (artad, non-validating)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=artad
+Group=artad
+EnvironmentFile=/etc/artad/sentry.env
+# A sentry only gossips: it has no validator key (priv_validator_laddr is
+# empty) and should not dial out to unknown peers beyond its whitelist.
+ExecStart=/home/artad/go/bin/artad start --home ${ARTAD_HOME} \
+  --rpc.laddr ${RPC_LADDR} --p2p.laddr ${P2P_LADDR}
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
