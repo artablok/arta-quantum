@@ -40,3 +40,8 @@ jobs:
         run: go build ./...
       - name: unit tests
         run: go test -count=1 ./...
+      - name: testnet genesis build & validate
+        run: |
+          go build -o bin/artad ./cmd/artad
+          ./testnet/build-testnet-genesis.sh --out /tmp/arta-testnet-genesis.json
+          ./testnet/build-testnet-genesis.sh --check /tmp/arta-testnet-genesis.json
