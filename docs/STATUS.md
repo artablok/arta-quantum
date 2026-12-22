@@ -69,6 +69,11 @@ new landing domain `artaquantum.*` (placeholder in code).
   balances, decimals 6; CI validates build on every PR. Devnet untouched.
   Verified: build + check PASS locally and in CI.
 
+- PR #11: `deploy/vps/` package — installer (sha256-verified Go, pinned
+  build ref, genesis fetch+validate, systemd), hardened node/sentry units,
+  .env.example (no secrets), README flow. CI bash-syntax check. Nothing
+  deployed; VPS provision is owner-gated.
+
 ## Next owner-gated decisions
 
 1. Final decimals/supply/economics (currently `uarta` test values only).
