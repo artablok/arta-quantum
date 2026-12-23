@@ -344,7 +344,7 @@ func initTestnetFiles(
 		}
 
 		accStakingTokens := sdk.TokensFromConsensusPower(500, sdk.DefaultPowerReduction)
-		// uarta only: no placeholder denoms in genesis.
+		// art only: no placeholder denoms in genesis.
 		coins := sdk.Coins{
 			sdk.NewCoin(args.bondTokenDenom, accStakingTokens),
 		}

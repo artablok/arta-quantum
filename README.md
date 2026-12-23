@@ -23,7 +23,7 @@ Working parameters (non-production, undecided for launch):
 
 - binary: `artad`
 - devnet chain ID: `arta-quantum-devnet-1`
-- base denom: `uarta`; display: `ARTA` (decimals undecided)
+- base denom: `art`; display: `ART` (decimals undecided)
 
 ## Repository layout
 

@@ -1,21 +1,21 @@
 {
   "chainId": "arta-quantum-testnet-1",
   "denom": {
-    "base": "uarta",
-    "display": "ARTA",
+    "base": "art",
+    "display": "ART",
     "decimals": 6
   },
   "consensus": {
     "blockTimeoutCommit": "5s"
   },
   "staking": {
-    "bond_denom": "uarta",
+    "bond_denom": "art",
     "min_self_delegation": "1",
     "max_validators": 50,
     "unbonding_time": "1814400s",
     "historical_entries": 10000,
     "key_rotation_fee": {
-      "denom": "uarta",
+      "denom": "art",
       "amount": "1000000"
     }
   },
@@ -29,7 +29,7 @@
   "gov": {
     "min_deposit": [
       {
-        "denom": "uarta",
+        "denom": "art",
         "amount": "10000000"
       }
     ],
@@ -40,17 +40,17 @@
     "veto_threshold": "0.334",
     "expedited_min_deposit": [
       {
-        "denom": "uarta",
+        "denom": "art",
         "amount": "50000000"
       }
     ]
   },
   "mint": {
-    "mint_denom": "uarta"
+    "mint_denom": "art"
   },
   "crisis": {
     "constant_fee": {
-      "denom": "uarta",
+      "denom": "art",
       "amount": "1000"
     }
   }

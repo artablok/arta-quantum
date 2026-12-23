@@ -97,10 +97,10 @@ const (
 	// account addresses (e.g. arta1...).
 	AccountAddressPrefix = "arta"
 	// BaseDenom is the smallest test denomination of the devnet. Display
-	// denomination (ARTA) and final decimals are undecided.
-	BaseDenom = "uarta"
+	// denomination (ART) and final decimals are undecided.
+	BaseDenom = "art"
 	// DisplayDenom is the user-facing denomination name.
-	DisplayDenom = "ARTA"
+	DisplayDenom = "ART"
 )
 
 // SetBech32Config wires the global SDK config to the Arta Quantum prefixes and

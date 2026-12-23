@@ -1,11 +1,11 @@
 # Arta Quantum public testnet — genesis & node guide
 
 **Status:** configuration only — nothing here starts a network. Chain identity:
-`arta-quantum-testnet-1`. Denomination: `uarta` base / `ARTA` display,
+`arta-quantum-testnet-1`. Denomination: `art` base / `ART` display,
 **decimals = 6** (owner decision). The testnet snapshot is **not** final
 economics or emission.
 
-Genesis is **uarta-only and privilege-free**: no placeholder denoms
+Genesis is **art-only and privilege-free**: no placeholder denoms
 (`testtoken` et al. are stripped), no pre-seeded user balances — validator
 stakes enter only through the gentx flow below. The only privileged
 authority in genesis is the standard gov module account.
@@ -42,7 +42,7 @@ Validate any genesis (CI uses this):
 
 3. Place the final genesis (after gentx collection) at
    `~/.artad/config/genesis.json`, set seeds/peers and minimum gas prices
-   (`0.057uarta`) in `config.toml`/`app.toml`.
+   (`0.057art`) in `config.toml`/`app.toml`.
 4. Start: `artad start`.
 
 ## Validator onboarding (gentx flow)
@@ -54,10 +54,10 @@ Validate any genesis (CI uses this):
    ```
 
 2. Self-delegate at least the configured minimum and produce a gentx
-   (amounts in `uarta`; `min_self_delegation` is in `genesis-config.json`):
+   (amounts in `art`; `min_self_delegation` is in `genesis-config.json`):
 
    ```bash
-   artad genesis gentx validator 1000000000uarta \
+   artad genesis gentx validator 1000000000art \
      --chain-id arta-quantum-testnet-1 --keyring-backend file \
      --moniker <your-moniker> --min-self-delegation 1
    ```

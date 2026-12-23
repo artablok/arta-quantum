@@ -29,8 +29,8 @@ Recommended chain-registry-style record (devnet):
   "chain_id": "arta-quantum-devnet-1",
   "bech32_prefix": "arta",
   "denom": {
-    "base": "uarta",
-    "display": "ARTA",
+    "base": "art",
+    "display": "ART",
     "decimals": 6
   },
   "apis": {
@@ -47,14 +47,14 @@ decimals from chain metadata, never hard-code them.
 
 ## 2. Denominations
 
-- Base denom: `uarta` (smallest unit).
-- Display denom: `ARTA` (placeholder, undecided).
-- Conversion: 1 ARTA = 10^6 uarta (devnet assumption).
-- Fees: paid in `uarta`. Devnet smoke fee for a simple transfer: `5,000 uarta`
-  (gas 87,548; gas price ≈ 0.057 uarta/gas). Treat as a measurement, not a
+- Base denom: `art` (smallest unit).
+- Display denom: `ART` (placeholder, undecided).
+- Conversion: 1 ART = 10^6 art (devnet assumption).
+- Fees: paid in `art`. Devnet smoke fee for a simple transfer: `5,000 art`
+  (gas 87,548; gas price ≈ 0.057 art/gas). Treat as a measurement, not a
   committed fee schedule.
 - The wallet must display fees before signing and refuse to sign when the
-  fee denom is not `uarta` on this chain.
+  fee denom is not `art` on this chain.
 
 ## 3. Account, transaction and signing flow
 
@@ -87,7 +87,7 @@ Reference transfer message (synthetic example):
   "@type": "/cosmos.bank.v1beta1.MsgSend",
   "from_address": "arta1czqp33lq46ccd64vazaqm8ved6qql3ldjhy7n7",
   "to_address": "arta1…receiver…",
-  "amount": [{"denom": "uarta", "amount": "1000000"}]
+  "amount": [{"denom": "art", "amount": "1000000"}]
 }
 ```
 
@@ -118,16 +118,16 @@ unit tests, not real funds.
 
 - Account address: `arta1czqp33lq46ccd64vazaqm8ved6qql3ldjhy7n7`
 - Validator operator: `artavaloper1czqp33lq46ccd64vazaqm8ved6qql3ldxxlpsk`
-- Transfer (1,000,000 uarta) included at height 14, fee 5,000 uarta, gas 87,548.
-- Delegation (50,000,000 uarta) → shares `150000000.000000000000000000`.
-- Governance: proposal #1 with deposit 10,000,000 uarta → `PROPOSAL_STATUS_VOTING_PERIOD`.
+- Transfer (1,000,000 art) included at height 14, fee 5,000 art, gas 87,548.
+- Delegation (50,000,000 art) → shares `150000000.000000000000000000`.
+- Governance: proposal #1 with deposit 10,000,000 art → `PROPOSAL_STATUS_VOTING_PERIOD`.
 - PQ fixed-seed round-trip tests and FIPS 204 size checks for future key
   types: `experimental/pq/roundtrip_test.go` (not external KAT vectors;
   conformance is not claimed).
 
 ### 5.1 Full SIGN_MODE_DIRECT SignDoc fixture
 
-Exact SignDoc for a synthetic 1,000,000 uarta transfer (fee 5,000 uarta,
+Exact SignDoc for a synthetic 1,000,000 art transfer (fee 5,000 art,
 gas 87,548, memo `arta wallet sign fixture`, account_number 7 on chain
 `arta-quantum-devnet-1`; receiver is the fixed 20-byte address
 `sdk.AccAddress(bytes.Repeat([]byte{0x42}, 20))`). `chain_id` and
@@ -139,12 +139,12 @@ receiver, amounts and structure are stable).
 ```json
 {
   "account_number": "7",
-  "auth_info_bytes": "Ck4KRgofL2Nvc21vcy5jcnlwdG8uc2VjcDI1NmsxLlB1YktleRIjCiEC0ggO1+adfJB+RCPXMxL0cMVIzMwuMK3PtXz8cb1b8SsSBAoCCAESEwoNCgV1YXJ0YRIENTAwMBD8qwU=",
-  "body_bytes": "CowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKK2FydGExd2d5emZ3c3h6ankwbmF4bno1eDlleWE0YWZnMm1mYzRlZDMwZzcSK2FydGExZ2ZweXlzanpnZnB5eXNqemdmcHl5c2p6Z2ZweXlzanozbWV2d24aEAoFdWFydGESBzEwMDAwMDASGGFydGEgd2FsbGV0IHNpZ24gZml4dHVyZQ==",
+  "auth_info_bytes": "Ck4KRgofL2Nvc21vcy5jcnlwdG8uc2VjcDI1NmsxLlB1YktleRIjCiECTlWxWjg/iIZMrdX7Y8EhGIzLbtKdPvYsUv6Rcp46TPwSBAoCCAESEQoLCgNhcnQSBDUwMDAQ/KsF",
+  "body_bytes": "CooBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmoKK2FydGExOHluZm43bW0wbWt0OWE1ZTVuMjNmejl1N2pkZ2ZnOTU1bGY0MzASK2FydGExZ2ZweXlzanpnZnB5eXNqemdmcHl5c2p6Z2ZweXlzanozbWV2d24aDgoDYXJ0EgcxMDAwMDAwEhhhcnRhIHdhbGxldCBzaWduIGZpeHR1cmU=",
   "chain_id": "arta-quantum-devnet-1",
   "sign_doc_note": "chain_id and account_number are SignDoc fields; sequence lives in AuthInfo.signer_infos",
   "sign_mode": "SIGN_MODE_DIRECT",
-  "synthetic_from": "arta1wgyzfwsxzjy0naxnz5x9eya4afg2mfc4ed30g7",
+  "synthetic_from": "arta18ynfn7mm0mkt9a5e5n23fz9u7jdgfg955lf430",
   "synthetic_warning": "generated with disposable synthetic keys; never use on any live network"
 }
 ```
@@ -160,9 +160,9 @@ against any live network.
   IDs.
 - `account sequence mismatch` → refresh account query, re-sign with the new
   sequence, ask the user to confirm again.
-- `insufficient funds` → re-query balance, show the shortfall in ARTA display
+- `insufficient funds` → re-query balance, show the shortfall in ART display
   units.
-- Fee-denom mismatch (not `uarta`) → hard stop (possible misconfigured node or
+- Fee-denom mismatch (not `art`) → hard stop (possible misconfigured node or
   phishing endpoint).
 - Node unreachable / timeout → retry with backoff; never fall back to a
   different endpoint with a different chain ID silently.

@@ -17,7 +17,7 @@ Arta Quantum is built as a **new, independent Cosmos SDK application** using:
 | cosmos-sdk store | v2.0.0 | storage layer |
 | Binary name | `artad` | node/CLI |
 | Devnet chain ID | `arta-quantum-devnet-1` | identity |
-| Test base denom | `uarta`; display `ARTA` (decimals undecided) | denomination |
+| Test base denom | `art`; display `ART` (decimals undecided) | denomination |
 
 Dependency versions are pinned in `go.mod`/`go.sum` and will only move via a new ADR.
 

@@ -24,7 +24,7 @@ fi
 : "${GO_VERSION:=1.27.5}"
 : "${ARTA_QUANTUM_REF:=main}"
 : "${ARTAD_HOME:=/home/artad/.artad}"
-: "${MIN_GAS_PRICES:=0.057uarta}"
+: "${MIN_GAS_PRICES:=0.057art}"
 
 if [[ "$(id -u)" != "0" ]]; then
   echo "run as root" >&2
