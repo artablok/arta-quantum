@@ -1,8 +1,8 @@
-# VPS deployment package (Art Quantum testnet)
+# VPS deployment package (Arta Quantum testnet)
 
 **Status:** package only — nothing here deploys to any server by itself.
 Target: a fresh **Ubuntu 24.04** VPS for the public testnet
-(`art-quantum-testnet-1`). Owner decision: the testnet runs on a new,
+(`arta-quantum-testnet-1`). Owner decision: the testnet runs on a new,
 dedicated VPS; deployment happens later under a separate go-ahead.
 
 ## Contents
@@ -44,7 +44,7 @@ journalctl -u artad -f
 
    ```bash
    artad genesis gentx validator 1000000000art \
-     --chain-id art-quantum-testnet-1 --keyring-backend file \
+     --chain-id arta-quantum-testnet-1 --keyring-backend file \
      --moniker <your-moniker> --min-self-delegation 1
    ```
 

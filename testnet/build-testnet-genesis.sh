@@ -4,7 +4,7 @@
 #   build:   ./build-testnet-genesis.sh --out <file>
 #   check:   ./build-testnet-genesis.sh --check <file>   (validate an existing genesis)
 #
-# The genesis is uarta-only (no placeholder denoms, no privileged balances).
+# The genesis is art-only (no placeholder denoms, no privileged balances).
 # Validator accounts are added by the gentx workflow described in README.md;
 # this script only produces the neutral base state.
 set -euo pipefail
@@ -38,7 +38,7 @@ validate_genesis() {
   local genesis="$1"
   jq -e '.chain_id != ""' "${genesis}" >/dev/null || die "missing chain_id"
 
-  # uarta-only: every coin denomination anywhere in genesis must be uarta.
+  # art-only: every coin denomination anywhere in genesis must be art.
   local display foreign
   display=$(jq -r '.denom.display' "${CONFIG}")
   foreign=$(jq -r '
@@ -108,10 +108,10 @@ jq --slurpfile cfg "${CONFIG}" '
   .app_state.gov.params.veto_threshold = $c.gov.veto_threshold |
   .app_state.mint.params.mint_denom = $c.mint.mint_denom |
   .app_state.crisis.constant_fee = $c.crisis.constant_fee |
-  # uarta-only balances: drop any placeholder balances, keep module accounts empty
+  # art-only balances: drop any placeholder balances, keep module accounts empty
   .app_state.bank.balances = [] |
   .app_state.bank.denom_metadata = [{
-    description: "Arta Quantum testnet uarta",
+    description: "Arta Quantum testnet art",
     denom_units: [
       { denom: $c.denom.base, exponent: 0, aliases: [] },
       { denom: $c.denom.display, exponent: $c.denom.decimals, aliases: [] }

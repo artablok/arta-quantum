@@ -73,7 +73,7 @@ func initAppConfig() (string, interface{}) {
 	//   own app.toml to override, or use this default value.
 	//
 	// In this app, we set the min gas prices to 0 (devnet).
-	srvCfg.MinGasPrices = "0uarta"
+	srvCfg.MinGasPrices = "0art"
 	// srvCfg.BaseConfig.IAVLDisableFastNode = true // disable fastnode by default
 
 	// Now we set the custom config default values.

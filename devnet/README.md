@@ -22,7 +22,7 @@ make devnet-down    # stop validators, wipe all keys and data
 1. `artad testnet init-files` creates three node homes under
    `devnet/.artifacts/node{0,1,2}` with fresh validator keys, gentx collection
    into a single genesis (chain ID `arta-quantum-devnet-1`, staking denom
-   `uarta`).
+   `art`).
 2. Each validator is started as a background process (`artad start`), writing
    logs to `devnet/.artifacts/nodeN/artad.log`.
 3. Ports: node0 RPC `26657`, node1 RPC `26659`, node2 RPC `26661` (CometBFT
@@ -33,8 +33,8 @@ make devnet-down    # stop validators, wipe all keys and data
 `smoke.sh` waits for block production, then:
 
 - queries account balances;
-- sends a `uarta` transfer between two synthetic accounts and asserts balance change;
-- delegates `uarta` to a validator and asserts delegation shares;
+- sends a `art` transfer between two synthetic accounts and asserts balance change;
+- delegates `art` to a validator and asserts delegation shares;
 - submits a text governance proposal, deposits, votes and asserts the proposal
   is in voting/passed state;
 - records block time and the transfer's time-to-inclusion in

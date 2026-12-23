@@ -27,19 +27,19 @@ echo "==> generating genesis + validator keys (synthetic, disposable)"
   --node-dir-prefix node \
   --node-daemon-home artad \
   --keyring-backend test \
-  --staking-denom uarta \
-  --minimum-gas-prices 0uarta \
+  --staking-denom art \
+  --minimum-gas-prices 0art \
   --commit-timeout 1s \
   --single-host
 
-echo "==> normalizing genesis denominations to uarta (gov min deposit, mint, crisis)"
+echo "==> normalizing genesis denominations to art (gov min deposit, mint, crisis)"
 for i in $(seq 0 $((NUM_VALIDATORS - 1))); do
   GENESIS="${OUT}/node${i}/artad/config/genesis.json"
   jq '
-    .app_state.staking.params.bond_denom = "uarta" |
-    .app_state.gov.params.min_deposit = [{"denom":"uarta","amount":"10000000"}] |
-    .app_state.mint.params.mint_denom = "uarta" |
-    .app_state.crisis.constant_fee = {"denom":"uarta","amount":"1000"}
+    .app_state.staking.params.bond_denom = "art" |
+    .app_state.gov.params.min_deposit = [{"denom":"art","amount":"10000000"}] |
+    .app_state.mint.params.mint_denom = "art" |
+    .app_state.crisis.constant_fee = {"denom":"art","amount":"1000"}
   ' "${GENESIS}" > "${GENESIS}.tmp" && mv "${GENESIS}.tmp" "${GENESIS}"
 done
 
