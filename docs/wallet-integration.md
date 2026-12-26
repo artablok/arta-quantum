@@ -8,6 +8,14 @@ migration path from any prior system**. Devnet chain ID `arta-quantum-devnet-1`
 is ephemeral; every value below must be revalidated against any future network
 before reuse.
 
+**Public network:** `arta-quantum-1` has produced blocks since 23 December 2026.
+It is a different chain and is **not covered by this specification**: chain ID,
+endpoints, fees and account data below are devnet values and have not been
+validated against it. The browser wallet that connects to `arta-quantum-1` is
+maintained separately in
+[`artablok/arta-wallet`](https://github.com/artablok/arta-wallet). Public RPC
+access to that network is not confirmed.
+
 ---
 
 ## 1. Chain identity and metadata

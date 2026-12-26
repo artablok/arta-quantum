@@ -42,7 +42,7 @@ func NewRootCmd() *cobra.Command {
 
 	rootCmd := &cobra.Command{
 		Use:           "artad",
-		Short:         "Arta Quantum node (devnet — no mainnet exists)",
+		Short:         "Arta Quantum node and command-line client (experimental, not independently audited)",
 		SilenceErrors: true,
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
 			// set the default command outputs

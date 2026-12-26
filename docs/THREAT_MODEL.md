@@ -1,7 +1,8 @@
 # Arta Quantum — Threat Model (initial)
 
 **Owner:** Arta Blockchain LLC
-**Scope:** Arta Quantum devnet and repository infrastructure (pre-mainnet).
+**Scope:** Arta Quantum devnet and repository infrastructure. The public network
+`arta-quantum-1` is not yet assessed here (see section 7).
 **Status:** living document, updated per milestone.
 
 ## 1. Assets
@@ -16,7 +17,7 @@
 ## 2. Adversaries
 
 - External: opportunistic attackers (key theft, RPC spoofing, supply chain),
-  organized attackers targeting future mainnet value, **future adversaries with
+  organized attackers targeting public-network value, **future adversaries with
   cryptographically relevant quantum computers** (harvest-now/decrypt-later).
 - Internal (bounded): a compromised maintainer machine or token.
 
@@ -31,7 +32,7 @@
 
 | # | Risk | Severity | Mitigation |
 |---|------|----------|------------|
-| R1 | Theft of devnet/validator keys → forged blocks or transfers | High | Synthetic, disposable keys; regenerable devnet; no real value at stake; keys live only in local `.gitignore`d dirs |
+| R1 | Theft of devnet/validator keys → forged blocks or transfers | High | Devnet only: synthetic, disposable keys; regenerable devnet; no real value at stake; keys live only in local `.gitignore`d dirs |
 | R2 | Secret committed to git (keys, tokens) | High | `.gitignore` rules, CI secret scanning (GitHub built-in), no secrets in repo policy, disposable keys only |
 | R3 | Compromised dependency (Go module, action) | High | Pinned versions + `go.sum`; actions pinned by SHA; minimal third-party actions; review workflow permissions; `contents: read` |
 | R4 | Malicious PR exfiltrating CI secrets via `pull_request_target` | High | Never use `pull_request_target` for untrusted code; forks get no secrets by default |
@@ -53,8 +54,27 @@
 - ML-KEM (FIPS 203) is for encryption/key establishment (e.g. wallet↔dApp
   session encryption), **not** a transaction-signature replacement.
 
-## 6. Out of scope (pre-mainnet)
+## 6. Out of scope for this revision
 
-- Mainnet/economic attacks (nothing at stake on devnet).
+- Economic attacks on the public network (the devnet has nothing at stake).
 - Bridge/IBC attacks (not enabled).
 - Smart-contract layer (no WASM/EVM).
+
+## 7. Public network `arta-quantum-1` — assessment pending
+
+A public network has produced blocks since 23 December 2026. On 26 December 2026
+its LCD endpoint reported three active validators, `arta-val-1` to `arta-val-3`;
+the project website states that they are run by the team.
+
+The devnet mitigations above do not carry over to it. In particular, "synthetic,
+disposable keys" and "no real value at stake" describe the devnet only. Open for
+the public network:
+
+- custody, backup and rotation of the validator and account keys;
+- one operator controlling the validator set: halting, censorship and
+  coordinated key loss are not mitigated by independent validators;
+- exposure of the public LCD endpoint and its reverse proxy;
+- the initial allocation, inflation parameters and governance control;
+- incident response and an independent security audit.
+
+Until these are assessed, no security guarantee applies to the public network.
