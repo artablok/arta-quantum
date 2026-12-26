@@ -2,8 +2,15 @@
 
 **An independent, post-quantum-ready blockchain by [Arta Blockchain LLC](https://github.com/artablok) — in active development.**
 
-> Status: mainnet **arta-quantum-1** is live since December 2026 (3 validators, PoS, Cosmos SDK). Test ART has no market value; devnet tooling ships in-repo for development. No investment claims are made.
-> no final supply or economics, and no security guarantee** expressed or implied.
+> **Status: experimental, in active development.** A public network with chain ID
+> `arta-quantum-1` has produced blocks since 23 December 2026. On 26 December 2026
+> its [public LCD endpoint](https://api.artaquantum.com/cosmos/base/tendermint/v1beta1/node_info)
+> reported three active validators, `arta-val-1` to `arta-val-3`; the project
+> website states that they are run by the team. Independent validators and public
+> RPC access are not confirmed. There is **no independent security audit, no claim
+> of token value, no final economics and no security guarantee**, expressed or
+> implied.
+>
 > Arta Quantum is a completely new chain: no code, genesis, balances, keys or
 > infrastructure is shared with any prior system.
 
@@ -19,7 +26,7 @@ day one. See [`docs/MARKET_REQUIREMENTS.md`](docs/MARKET_REQUIREMENTS.md).
 Cosmos SDK v0.55.2 + CometBFT v0.40.1, Go 1.27.5 — decision and evidence in
 [`docs/adr/ADR-001-chain-stack.md`](docs/adr/ADR-001-chain-stack.md).
 
-Working parameters (non-production, undecided for launch):
+Development parameters used by the devnet in this repository:
 
 - binary: `artad`
 - devnet chain ID: `arta-quantum-devnet-1`
