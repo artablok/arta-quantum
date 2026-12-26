@@ -2,7 +2,7 @@
 
 **An independent, post-quantum-ready blockchain by [Arta Blockchain LLC](https://github.com/artablok) — in active development.**
 
-> Status: pre-mainnet development. There is **no live network, no token value,
+> Status: mainnet **arta-quantum-1** is live since December 2026 (3 validators, PoS, Cosmos SDK). Test ART has no market value; devnet tooling ships in-repo for development. No investment claims are made.
 > no final supply or economics, and no security guarantee** expressed or implied.
 > Arta Quantum is a completely new chain: no code, genesis, balances, keys or
 > infrastructure is shared with any prior system.
